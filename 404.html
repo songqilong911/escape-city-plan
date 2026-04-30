@@ -29,8 +29,30 @@
         <a href="#map">地图</a>
         <a href="#friends">朋友</a>
       </nav>
-      <button class="ghost-button" type="button" data-open-add>添加回忆</button>
+      <div class="header-actions">
+        <button class="ghost-button" type="button" data-open-add>添加回忆</button>
+        <button class="menu-button" type="button" data-menu-toggle aria-label="打开导航" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </header>
+
+    <div class="mobile-nav" data-mobile-nav aria-hidden="true">
+      <a href="#memories">回忆</a>
+      <a href="#timeline">时间轴</a>
+      <a href="#map">地图</a>
+      <a href="#friends">朋友</a>
+      <button class="primary-button" type="button" data-open-add-mobile>添加回忆</button>
+    </div>
+
+    <nav class="scene-rail" aria-label="场景进度">
+      <a href="#top" class="is-active" data-scene-link="top"><span>片头</span></a>
+      <a href="#memories" data-scene-link="memories"><span>回忆</span></a>
+      <a href="#timeline" data-scene-link="timeline"><span>时间</span></a>
+      <a href="#map" data-scene-link="map"><span>地图</span></a>
+      <a href="#friends" data-scene-link="friends"><span>朋友</span></a>
+    </nav>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
@@ -83,7 +105,7 @@
         </div>
       </section>
 
-      <section class="section intro-section reveal" aria-label="网站功能概览">
+      <section id="intro" class="section intro-section reveal stagger-reveal" aria-label="网站功能概览">
         <div>
           <p class="section-kicker">Director's notebook</p>
           <h2>把每次出发都剪成一段私人电影</h2>
@@ -107,7 +129,7 @@
         </div>
       </section>
 
-      <section class="section mood-section reveal" aria-label="氛围设定">
+      <section id="mood" class="section mood-section reveal stagger-reveal" aria-label="氛围设定">
         <div class="mood-copy">
           <p class="section-kicker">Mood board</p>
           <h2>夜路、车灯、朋友和一首放到失真的歌</h2>
@@ -128,7 +150,7 @@
         </div>
       </section>
 
-      <section class="section toolbar-section reveal" aria-labelledby="memories-title">
+      <section class="section toolbar-section reveal stagger-reveal" aria-labelledby="memories-title">
         <div>
           <p class="section-kicker">Memories</p>
           <h2 id="memories-title">逃离记录</h2>
@@ -144,7 +166,7 @@
 
       <section id="memories" class="memory-grid" aria-label="回忆卡片"></section>
 
-      <section id="timeline" class="section split-section reveal" aria-labelledby="timeline-title">
+      <section id="timeline" class="section split-section reveal stagger-reveal" aria-labelledby="timeline-title">
         <div>
           <p class="section-kicker">Timeline</p>
           <h2 id="timeline-title">时间轴</h2>
@@ -153,7 +175,7 @@
         <div class="timeline" aria-label="逃离时间轴"></div>
       </section>
 
-      <section id="map" class="section map-section reveal" aria-labelledby="map-title">
+      <section id="map" class="section map-section reveal stagger-reveal" aria-labelledby="map-title">
         <div class="map-copy">
           <p class="section-kicker">Map</p>
           <h2 id="map-title">去过的地方</h2>
@@ -168,7 +190,7 @@
         </div>
       </section>
 
-      <section id="friends" class="section reveal" aria-labelledby="friends-title">
+      <section id="friends" class="section reveal stagger-reveal" aria-labelledby="friends-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">Friends</p>
@@ -182,6 +204,11 @@
       <section class="section quote-section reveal" aria-label="收尾语">
         <blockquote>我们不是真的讨厌城市，只是偶尔想开到灯光尽头，确认生活还有别的镜头。</blockquote>
       </section>
+
+      <footer class="site-footer" aria-label="页脚">
+        <span>Escape City Pictures</span>
+        <span>35mm diary / no city forever</span>
+      </footer>
     </main>
 
     <aside class="drawer" aria-hidden="true" aria-label="回忆详情">

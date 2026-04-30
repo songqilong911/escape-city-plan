@@ -72,6 +72,14 @@ const friendsGrid = document.querySelector(".friends-grid");
 const drawer = document.querySelector(".drawer");
 const drawerContent = document.querySelector(".drawer-content");
 const dialog = document.querySelector("[data-add-dialog]");
+const siteHeader = document.querySelector(".site-header");
+const menuButton = document.querySelector("[data-menu-toggle]");
+const mobileNav = document.querySelector("[data-mobile-nav]");
+const sceneLinks = Array.from(document.querySelectorAll("[data-scene-link]"));
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canUseHoverEffects = window.matchMedia("(hover: hover)").matches;
+let cursorFrame = 0;
+let lastPointer = { x: window.innerWidth / 2, y: window.innerHeight * 0.45 };
 
 function renderStats() {
   const places = new Set(memories.map((item) => item.place));
@@ -179,6 +187,18 @@ function closeDrawer() {
   document.body.classList.remove("drawer-open");
 }
 
+function closeMobileNav() {
+  mobileNav.classList.remove("is-open");
+  mobileNav.setAttribute("aria-hidden", "true");
+  menuButton.setAttribute("aria-expanded", "false");
+}
+
+function toggleMobileNav() {
+  const isOpen = mobileNav.classList.toggle("is-open");
+  mobileNav.setAttribute("aria-hidden", String(!isOpen));
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+}
+
 const revealObserver = "IntersectionObserver" in window
   ? new IntersectionObserver(
       (entries) => {
@@ -204,8 +224,28 @@ function observeReveals() {
 }
 
 function updateCursorLight(event) {
-  document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
-  document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
+  if (prefersReducedMotion || !canUseHoverEffects) return;
+  lastPointer = { x: event.clientX, y: event.clientY };
+  if (cursorFrame) return;
+  cursorFrame = requestAnimationFrame(() => {
+    document.documentElement.style.setProperty("--cursor-x", `${lastPointer.x}px`);
+    document.documentElement.style.setProperty("--cursor-y", `${lastPointer.y}px`);
+    cursorFrame = 0;
+  });
+}
+
+function updateChrome() {
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);
+  const sections = ["top", "memories", "timeline", "map", "friends"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const active = sections.reduce((current, section) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= window.innerHeight * 0.42 ? section.id : current;
+  }, "top");
+  sceneLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.dataset.sceneLink === active);
+  });
 }
 
 document.querySelectorAll(".filter").forEach((button) => {
@@ -226,6 +266,21 @@ document.addEventListener("click", (event) => {
     closeDrawer();
   }
 
+  if (event.target.closest("[data-menu-toggle]")) {
+    toggleMobileNav();
+  }
+
+  if (event.target.closest(".mobile-nav a")) {
+    closeMobileNav();
+  }
+
+  if (event.target.closest("[data-open-add-mobile]")) {
+    closeMobileNav();
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    }
+  }
+
   const pin = event.target.closest("[data-place]");
   if (pin) {
     const matched = memories.find((item) => item.place === pin.dataset.place);
@@ -234,10 +289,14 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeDrawer();
+  if (event.key === "Escape") {
+    closeDrawer();
+    closeMobileNav();
+  }
 });
 
 document.addEventListener("pointermove", updateCursorLight, { passive: true });
+document.addEventListener("scroll", updateChrome, { passive: true });
 
 document.querySelector("[data-open-add]").addEventListener("click", () => {
   if (typeof dialog.showModal === "function") {
@@ -250,3 +309,4 @@ renderMemories();
 renderTimeline();
 renderFriends();
 observeReveals();
+updateChrome();
