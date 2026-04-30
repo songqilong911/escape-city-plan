@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="逃离城市计划，记录和朋友们每一次出发、抵达和想念。" />
+    <title>逃离城市计划</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="cinematic-fx" aria-hidden="true">
+      <div class="cursor-light"></div>
+      <div class="projector-beam"></div>
+      <div class="neon-haze"></div>
+      <div class="road-light"></div>
+      <div class="dust dust-1"></div>
+      <div class="dust dust-2"></div>
+      <div class="dust dust-3"></div>
+    </div>
+
+    <header class="site-header" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark">逃</span>
+        <span>逃离城市计划</span>
+      </a>
+      <nav class="nav-links" aria-label="页面区块">
+        <a href="#memories">回忆</a>
+        <a href="#timeline">时间轴</a>
+        <a href="#map">地图</a>
+        <a href="#friends">朋友</a>
+      </nav>
+      <button class="ghost-button" type="button" data-open-add>添加回忆</button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="./assets/hero-road-movie-v2.png" alt="朋友们在美式公路电影氛围的夜色中准备出发" />
+        <div class="hero-overlay"></div>
+        <div class="letterbox top" aria-hidden="true"></div>
+        <div class="letterbox bottom" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Escape city pictures presents</p>
+          <h1 id="hero-title">逃离城市计划</h1>
+          <p class="hero-copy">像一部只属于我们的周末公路电影，把临时起意、车窗晚风、深夜霓虹和后来想起的沉默都收进来。</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#memories">查看回忆</a>
+            <a class="secondary-button" href="#timeline">翻时间轴</a>
+          </div>
+          <div class="film-meta" aria-label="电影感信息">
+            <span>Scene 04</span>
+            <span>35mm diary</span>
+            <span>Friends on the run</span>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="计划数据">
+          <article>
+            <strong data-stat="trips">0</strong>
+            <span>次逃离</span>
+          </article>
+          <article>
+            <strong data-stat="places">0</strong>
+            <span>个地点</span>
+          </article>
+          <article>
+            <strong data-stat="friends">0</strong>
+            <span>位朋友</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="film-strip reveal" aria-label="电影胶片章节">
+        <div class="film-track">
+          <span>城市</span>
+          <span>车窗</span>
+          <span>晚风</span>
+          <span>霓虹</span>
+          <span>逃离</span>
+          <span>城市</span>
+          <span>车窗</span>
+          <span>晚风</span>
+          <span>霓虹</span>
+          <span>逃离</span>
+        </div>
+      </section>
+
+      <section class="section intro-section reveal" aria-label="网站功能概览">
+        <div>
+          <p class="section-kicker">Director's notebook</p>
+          <h2>把每次出发都剪成一段私人电影</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span>01</span>
+            <h3>每次出行一幕</h3>
+            <p>记录地点、日期、同行者、照片、花费、故事和本次关键词。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>胶片和旁白并重</h3>
+            <p>不只是相册，更像一部散场后还想重看的私人电影。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>路线和片段</h3>
+            <p>从空间和时间两个角度，看这项计划如何一幕幕展开。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section mood-section reveal" aria-label="氛围设定">
+        <div class="mood-copy">
+          <p class="section-kicker">Mood board</p>
+          <h2>夜路、车灯、朋友和一首放到失真的歌</h2>
+        </div>
+        <div class="mood-frames">
+          <article>
+            <span>01 / Blue hour</span>
+            <strong>天快黑时出发</strong>
+          </article>
+          <article>
+            <span>02 / Neon stop</span>
+            <strong>便利店门口集合</strong>
+          </article>
+          <article>
+            <span>03 / End credits</span>
+            <strong>回程没人说话</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section toolbar-section reveal" aria-labelledby="memories-title">
+        <div>
+          <p class="section-kicker">Memories</p>
+          <h2 id="memories-title">逃离记录</h2>
+        </div>
+        <div class="filters" role="group" aria-label="回忆筛选">
+          <button type="button" class="filter is-active" data-filter="全部">全部</button>
+          <button type="button" class="filter" data-filter="海边">海边</button>
+          <button type="button" class="filter" data-filter="山野">山野</button>
+          <button type="button" class="filter" data-filter="古镇">古镇</button>
+          <button type="button" class="filter" data-filter="夜游">夜游</button>
+        </div>
+      </section>
+
+      <section id="memories" class="memory-grid" aria-label="回忆卡片"></section>
+
+      <section id="timeline" class="section split-section reveal" aria-labelledby="timeline-title">
+        <div>
+          <p class="section-kicker">Timeline</p>
+          <h2 id="timeline-title">时间轴</h2>
+          <p class="muted">从最近一次开始，把每段出逃按时间收好。以后真实数据多了，这里可以按年份折叠。</p>
+        </div>
+        <div class="timeline" aria-label="逃离时间轴"></div>
+      </section>
+
+      <section id="map" class="section map-section reveal" aria-labelledby="map-title">
+        <div class="map-copy">
+          <p class="section-kicker">Map</p>
+          <h2 id="map-title">去过的地方</h2>
+        <p class="muted">第一版先用地点面板模拟地图，后续可以接入高德地图，把每次回忆钉在真实坐标上，像给一部公路片标注取景地。</p>
+        </div>
+        <div class="map-board" aria-label="地点分布图">
+          <div class="map-line"></div>
+          <button class="pin pin-1" type="button" data-place="舟山">舟山</button>
+          <button class="pin pin-2" type="button" data-place="安吉">安吉</button>
+          <button class="pin pin-3" type="button" data-place="苏州">苏州</button>
+          <button class="pin pin-4" type="button" data-place="南京">南京</button>
+        </div>
+      </section>
+
+      <section id="friends" class="section reveal" aria-labelledby="friends-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Friends</p>
+            <h2 id="friends-title">同行朋友</h2>
+          </div>
+          <p class="muted">每个人都有自己的旅行角色。这里以后可以点进个人档案。</p>
+        </div>
+        <div class="friends-grid" aria-label="朋友卡片"></div>
+      </section>
+
+      <section class="section quote-section reveal" aria-label="收尾语">
+        <blockquote>我们不是真的讨厌城市，只是偶尔想开到灯光尽头，确认生活还有别的镜头。</blockquote>
+      </section>
+    </main>
+
+    <aside class="drawer" aria-hidden="true" aria-label="回忆详情">
+      <div class="drawer-panel">
+        <button class="icon-button" type="button" data-close-drawer aria-label="关闭详情">×</button>
+        <div class="drawer-content"></div>
+      </div>
+    </aside>
+
+    <dialog class="add-dialog" data-add-dialog>
+      <form method="dialog" class="add-form">
+        <button class="icon-button close-dialog" value="cancel" aria-label="关闭">×</button>
+        <p class="section-kicker">New memory</p>
+        <h2>添加一条逃离回忆</h2>
+        <label>
+          标题
+          <input type="text" placeholder="例如：周末去看海" />
+        </label>
+        <label>
+          地点
+          <input type="text" placeholder="例如：舟山 / 安吉 / 苏州" />
+        </label>
+        <label>
+          故事
+          <textarea rows="4" placeholder="写下这次出发的原因、路上的瞬间和回来后还记得的事"></textarea>
+        </label>
+        <p class="form-note">这是前端原型，当前不会保存数据。开发后台后可接入真实发布流程。</p>
+        <button class="primary-button" value="default">先记下这个入口</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
